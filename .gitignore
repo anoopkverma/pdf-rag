@@ -1,0 +1,20 @@
+# Virtual environments
+venv/
+.venv/
+env/
+myenv/
+
+# Environment variables & secrets (API keys, passwords)
+.env
+.env.*
+
+# Python bytecode & cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE & OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
