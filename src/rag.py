@@ -1,10 +1,16 @@
 
+import os
+
+from dotenv import load_dotenv
+from langchain_openai import ChatOpenAI
 from langchain_ollama import ChatOllama
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
 
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
+
+load_dotenv()
 
 
 # 1. Load embedding model
@@ -28,11 +34,18 @@ retriever = vectorstore.as_retriever(
 )
 
 
-# 4. Initialize local Ollama LLM
-llm = ChatOllama(
-    model="qwen2.5:3b",
-    temperature=0,
-    num_predict=512
+# # 4. Initialize local Ollama LLM
+# llm = ChatOllama(
+#     model="google/gemma-4-31b-it:free",
+#     temperature=0,
+#     num_predict=512
+# )
+
+llm = ChatOpenAI(
+    model="openrouter/free",
+    api_key=os.getenv("OPENROUTER_API_KEY"),
+    base_url="https://openrouter.ai/api/v1",
+    temperature=0.2,
 )
 
 
